@@ -27,7 +27,6 @@ export const TopButton = styled.button`
   }
 
   @media (max-width: 650px) {
-    right: 16px;
-    bottom: 16px;
+    display: none;
   }
 `;

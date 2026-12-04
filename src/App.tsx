@@ -3,6 +3,7 @@ import Header from "./components/Header/Header";
 import Hero from "./components/Hero/Hero";
 import Films from "./components/Films/Films";
 import Screenplays from "./components/Screenplays/Screenplays";
+import About from "./components/About/About";
 import Contact from "./components/Contact/Contact";
 import Footer from "./components/Footer/Footer";
 import { Opening } from "./components/Hero/Hero.styles";
@@ -30,6 +31,7 @@ export default function App() {
         </Opening>
         <Films />
         <Screenplays />
+        <About />
         <Contact />
       </main>
       <Footer />

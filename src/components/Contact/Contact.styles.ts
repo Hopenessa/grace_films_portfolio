@@ -1,8 +1,8 @@
 import styled from "styled-components";
 
 export const Section = styled.section`
-  padding: 56px 0 64px;
-  border-bottom: 1px solid #383a32;
+  padding-block: var(--section-padding);
+  border-bottom: 1px solid var(--section-rule);
   background: linear-gradient(115deg, #ffffff03, transparent 70%);
 `;
 
@@ -10,7 +10,8 @@ export const Layout = styled.div`
   display: grid;
   grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
   align-items: center;
-  gap: clamp(32px, 6vw, 90px);
+  margin-top: var(--section-gap);
+  gap: clamp(28px, 5vw, 72px);
 
   @media (max-width: 850px) {
     grid-template-columns: 1fr;
@@ -19,29 +20,21 @@ export const Layout = styled.div`
 `;
 
 export const Copy = styled.div`
-  max-width: 680px;
-
-  h2 {
-    font-size: 14px;
-    font-weight: 400;
-    text-transform: uppercase;
-    letter-spacing: 0.18em;
-    color: #aaa99f;
-    margin-bottom: 18px;
-  }
+  max-width: var(--text-width);
 
   h3 {
-    font-size: clamp(28px, 3vw, 40px);
-    font-weight: 400;
-    line-height: 1.2;
-    margin-bottom: 18px;
+    font-size: var(--heading-work-size);
+    line-height: 1.08;
+    letter-spacing: -0.015em;
+    margin-bottom: 12px;
   }
 
   p {
     font-size: 16px;
     line-height: 1.75;
-    color: #b7b7ae;
+    color: var(--text-muted);
   }
+
 `;
 
 export const Links = styled.nav`
@@ -81,7 +74,7 @@ export const Links = styled.nav`
     }
 
     small {
-      color: #b7b7ae;
+      color: var(--text-muted);
       font-size: 13px;
     }
 

@@ -1,24 +1,16 @@
 import styled from "styled-components";
 export const Section = styled.section`
   overflow-anchor: none;
-  padding: 24px 0;
-  @media (min-width: 801px) {
-    height: calc(100svh - 82px);
-    > div {
-      height: 100%;
-      display: flex;
-      flex-direction: column;
-    }
-  }
-  border-bottom: 1px solid #383a32;
+  padding-block: var(--section-padding);
+
+  border-bottom: 1px solid var(--section-rule);
 `;
 export const Layout = styled.div`
   display: grid;
   grid-template-columns: 0.95fr 1.05fr;
   gap: 45px;
-  margin-top: 20px;
-  min-height: 0;
-  flex: 1;
+  margin-top: var(--section-gap);
+  align-items: start;
   @media (max-width: 800px) {
     grid-template-columns: 1fr;
     gap: 25px;
@@ -48,7 +40,8 @@ export const Item = styled.article<{ $active: boolean }>`
     border-radius: 2px;
   }
   p {
-    color: #b7b7ae;
+    max-width: var(--text-width);
+    color: var(--text-muted);
     font-size: 15px;
     line-height: 1.55;
     margin-top: 8px;
@@ -63,10 +56,9 @@ export const Select = styled.button`
   padding: 0;
   align-items: center;
   h3 {
-    font-size: 18px;
-    font-weight: 500;
-    letter-spacing: 0.12em;
-    text-transform: uppercase;
+    font-size: var(--heading-work-size);
+    line-height: 1.08;
+    letter-spacing: -0.015em;
   }
   small {
     font-size: 11px;
@@ -83,19 +75,31 @@ export const Select = styled.button`
 `;
 export const Links = styled.div`
   display: flex;
-  gap: 19px;
+  gap: 4px 18px;
   align-items: center;
   flex-wrap: wrap;
-  margin-top: 10px;
+  margin-top: 8px;
   font-size: 14px;
-  a {
-    display: flex;
+
+  a, button {
+    display: inline-flex;
     align-items: center;
-    gap: 9px;
+    gap: 7px;
+    min-height: 40px;
+    padding: 3px 0;
     color: var(--color-gold);
-    &:hover {
+    text-align: left;
+
+    svg { flex: none; }
+
+    &:hover, &:focus-visible {
       text-decoration: underline;
     }
+  }
+
+  @media (max-width: 500px) {
+    gap: 2px 14px;
+    a, button { min-height: 44px; }
   }
   span {
     font-size: 11px;
@@ -111,6 +115,10 @@ export const Paper = styled.div`
   border: 1px solid #ffffff03;
   border-radius: 4px;
   padding: 14px 16px;
+
+  @media (min-width: 801px) {
+    height: clamp(400px, 62svh, 660px);
+  }
 `;
 export const Toolbar = styled.div`
   display: flex;
@@ -144,6 +152,19 @@ export const Toolbar = styled.div`
     place-items: center;
     color: var(--color-gold);
   }
+
+  button:has(> span) {
+    display: inline-flex;
+    width: auto;
+    gap: 6px;
+    padding-inline: 9px;
+    font-size: 12px;
+  }
+
+  @media (max-width: 650px) {
+    button { min-width: 44px; min-height: 44px; }
+    gap: 6px;
+  }
 `;
 
 export const Cover = styled.img`
@@ -156,14 +177,7 @@ export const Cover = styled.img`
 `;
 
 export const List = styled.div`
-  min-height: 0;
-  display: flex;
-  flex-direction: column;
-
-  > [role="group"] {
-    min-height: 0;
-    overflow-y: auto;
-  }
+  min-width: 0;
 `;
 
 export const ListNavigation = styled.nav`
@@ -171,7 +185,7 @@ export const ListNavigation = styled.nav`
   align-items: center;
   justify-content: flex-end;
   gap: 14px;
-  padding-top: 12px;
+  padding-bottom: 12px;
   font-size: 12px;
   flex-shrink: 0;
 
@@ -193,6 +207,8 @@ export const PageSurface = styled.div<{ $expanded: boolean }>`
   display: flex;
   flex-direction: column;
   overflow: auto;
+  scrollbar-width: thin;
+  scrollbar-color: ${(p) => p.$expanded ? "var(--color-gold) #111310" : "#675e4c transparent"};
 
   > img {
     flex: 1;
@@ -265,6 +281,15 @@ export const ReaderDialog = styled.dialog`
     flex-direction: column;
   }
 
+  @media (max-width: 650px) {
+    width: 100%;
+    height: 100%;
+    height: 100dvh;
+    border: 0;
+    border-radius: 0;
+    padding: max(8px, env(safe-area-inset-top)) 8px max(8px, env(safe-area-inset-bottom));
+  }
+
   &::backdrop {
     background: #080a08d9;
     backdrop-filter: blur(5px);
@@ -312,6 +337,11 @@ export const ZoomControls = styled.div`
     border: 1px solid #42463b;
     border-radius: 6px;
     padding: 4px 8px;
+    &[aria-pressed="true"] { border-color: var(--color-gold); }
+  }
+  @media (max-width: 650px) {
+    gap: 6px;
+    button { min-height: 40px; }
   }
 `;
 

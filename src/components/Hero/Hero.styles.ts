@@ -54,11 +54,11 @@ export const Text = styled.div`
   position: relative;
   z-index: 2;
   h1 {
-    font-family: Manrope, sans-serif;
-    font-size: clamp(52px, 7vw, 100px);
-    font-weight: 800;
-    letter-spacing: -0.055em;
-    line-height: 1.02;
+    font-family: var(--font-heading);
+    font-size: clamp(64px, 8.5vw, 120px);
+    font-weight: 450;
+    letter-spacing: -0.052em;
+    line-height: 0.88;
     span {
       color: var(--color-gold);
     }
@@ -67,7 +67,7 @@ export const Text = styled.div`
     color: #d0cec3;
     font-size: 18px;
     line-height: 1.8;
-    max-width: 600px;
+    max-width: 44ch;
     margin-top: 26px;
   }
   p + p {
@@ -79,6 +79,24 @@ export const Text = styled.div`
       font-size: 16px;
     }
   }
+`;
+export const HeroActions = styled.nav`
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 26px;
+  margin-top: 21px;
+  a {
+    min-height: 44px;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    color: var(--color-gold);
+    border-bottom: 1px solid #85703d;
+    font-size: 15px;
+    text-decoration: none;
+  }
+  a + a { color: #eeece4; border-color: #56584c; }
+  a:hover, a:focus-visible { color: var(--color-gold); border-color: var(--color-gold); }
 `;
 export const Tagline = styled.div`
   display: flex;

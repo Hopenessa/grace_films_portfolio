@@ -34,6 +34,15 @@ export const GlobalStyle = createGlobalStyle`
 
 :root {
   --color-gold: #e7b552;
+  --font-heading: "Newsreader", Georgia, serif;
+  --font-body: "DM Sans", system-ui, sans-serif;
+  --heading-section-size: clamp(36px, 4vw, 52px);
+  --heading-work-size: clamp(23px, 2.2vw, 30px);
+  --section-padding: clamp(36px, 5vw, 64px);
+  --section-gap: clamp(22px, 3vw, 36px);
+  --section-rule: #383a32;
+  --text-muted: #b7b7ae;
+  --text-width: 62ch;
 }
 * {
   box-sizing: border-box;
@@ -46,7 +55,7 @@ body {
   margin: 0;
   background: #111310;
   color: #f4edde;
-  font-family: "DM Sans", sans-serif;
+  font-family: var(--font-body);
   -webkit-font-smoothing: antialiased;
 }
 body::before {
@@ -63,6 +72,14 @@ h2,
 h3,
 p {
   margin: 0;
+}
+h1,
+h2,
+h3 {
+  font-family: var(--font-heading);
+  font-optical-sizing: auto;
+  font-weight: 450;
+  text-transform: none;
 }
 button,
 a {

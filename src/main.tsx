@@ -1,8 +1,14 @@
 import React from "react";
 import ReactDOM from "react-dom/client";
 import App from "./App";
+import { films, screenplayExcerptHash } from "./data/portfolio";
+
+const { hash, search } = window.location;
+const linkedFilm = new URLSearchParams(search).get("film");
+const hasWorkLink = hash === screenplayExcerptHash ||
+  ((!hash || hash === "#films") && films.some((film) => film.id === linkedFilm));
 window.history.scrollRestoration = "manual";
-if (window.location.hash) {
+if (hash && !hasWorkLink) {
   window.history.replaceState(
     window.history.state,
     "",
@@ -10,11 +16,16 @@ if (window.location.hash) {
   );
 }
 const openAtTop = () => window.scrollTo({ top: 0, behavior: "instant" });
-openAtTop();
-window.addEventListener("pageshow", openAtTop);
+if (!hasWorkLink) {
+  openAtTop();
+  window.addEventListener("pageshow", openAtTop);
+}
 
-ReactDOM.createRoot(document.getElementById("root")!).render(
-  <React.StrictMode>
-    <App />
-  </React.StrictMode>,
-);
+const root = document.getElementById("root")!;
+const portfolio = <React.StrictMode><App /></React.StrictMode>;
+
+if (root.hasChildNodes()) {
+  ReactDOM.hydrateRoot(root, portfolio);
+} else {
+  ReactDOM.createRoot(root).render(portfolio);
+}

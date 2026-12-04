@@ -1,4 +1,5 @@
-import { useState, useEffect, useRef, type MouseEvent } from "react";
+import { useContext, useState, useEffect, useRef, type MouseEvent } from "react";
+import { AssetBase } from "../../shared/assetBase";
 import { Menu, X } from "lucide-react";
 import { Container } from "../Shared/Container/Container";
 import { Bar, Row, Logo, Nav, MenuButton } from "./Header.styles";
@@ -6,9 +7,11 @@ const navigation = [
   ["Home", "home"],
   ["Films", "films"],
   ["Screenplays", "screenplays"],
+  ["About", "about"],
   ["Contact", "contact"],
 ];
 export default function Header() {
+  const base = useContext(AssetBase);
   const menuButton = useRef<HTMLButtonElement>(null);
   const [open, setOpen] = useState(false);
   useEffect(() => {
@@ -18,7 +21,7 @@ export default function Header() {
     );
     return () => cancelAnimationFrame(frame);
   }, [open]);
-  const [scrolled, setScrolled] = useState(() => window.scrollY > 24);
+  const [scrolled, setScrolled] = useState(false);
   const [active, setActive] = useState("home");
   useEffect(() => {
     let frame = 0;
@@ -98,11 +101,11 @@ export default function Header() {
         <Row>
           <Logo
             href="#home"
-            aria-label="Gold Mustang Studio home"
+            aria-label="Grace Darling home"
             onClick={(event) => navigate(event, "home")}
           >
             <img
-              src={`${import.meta.env.BASE_URL}images/studio-logo.svg`}
+              src={`${base}images/studio-logo.svg`}
               alt="Gold Mustang Studio"
             />
           </Logo>

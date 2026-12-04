@@ -1,16 +1,24 @@
 import styled from "styled-components";
-export const Title = styled.h2`
-  font-size: 27px;
-  font-weight: 450;
-  letter-spacing: 0.17em;
+export const Eyebrow = styled.span`
+  display: block;
+  margin-bottom: 10px;
+  color: #d3b47b;
+  font-family: var(--font-body);
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 1.4;
+  letter-spacing: 0.13em;
   text-transform: uppercase;
 `;
+export const Title = styled.h2`
+  font-size: var(--heading-section-size);
+  line-height: 1.02;
+  letter-spacing: -0.035em;
+`;
 export const Copy = styled.p`
-  color: #b7b7ae;
-  font-size: 18px;
-  margin-top: 14px;
-  line-height: 1.8;
-  @media (max-width: 900px) {
-    font-size: 16px;
-  }
+  max-width: var(--text-width);
+  color: var(--text-muted);
+  font-size: clamp(16px, 1.4vw, 18px);
+  margin-top: 12px;
+  line-height: 1.65;
 `;

@@ -1,22 +1,27 @@
 import styled, { keyframes } from "styled-components";
 export const Section = styled.section`
-  padding: 24px 0 20px;
+  padding-block: var(--section-padding) clamp(30px, 4vw, 48px);
   overflow-anchor: none;
-  border-bottom: 1px solid #383a32;
+  border-bottom: 1px solid var(--section-rule);
 `;
 export const Heading = styled.div`
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 20px;
-  margin-bottom: 20px;
+  margin-bottom: var(--section-gap);
 `;
 export const Track = styled.div`
-  display: flex;
-  gap: 24px;
-  align-items: flex-start;
-  @media (max-width: 600px) {
-    gap: 14px;
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) repeat(2, minmax(0, 1fr));
+  gap: clamp(14px, 2.1vw, 28px);
+  align-items: start;
+
+  @media (max-width: 650px) {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 20px;
   }
 `;
 const revealFilm = keyframes`
@@ -33,32 +38,29 @@ const revealFilm = keyframes`
 
 export const Card = styled.article<{ $active: boolean }>`
   min-width: 0;
-  flex: ${(p) => (p.$active ? "2" : "1")};
+  @media (min-width: 651px) {
+    padding-top: ${(p) => (p.$active ? "0" : "clamp(16px, 3.2vw, 42px)")};
+  }
   @media (prefers-reduced-motion: no-preference) {
-    > * {
-      animation: ${revealFilm} 460ms cubic-bezier(0.22, 1, 0.36, 1) both;
-    }
-
-    > :nth-child(2) {
-      animation-delay: 60ms;
+    > :nth-child(2),
+    > button > :not(:first-child) {
+      animation: ${revealFilm} 280ms cubic-bezier(0.22, 1, 0.36, 1) both;
     }
   }
-  padding-top: ${(p) => (p.$active ? "0" : "10px")};
+
   h3 {
-    font-size: ${(p) => (p.$active ? "22" : "17")}px;
-    font-weight: 500;
-    letter-spacing: 0.12em;
-    text-transform: uppercase;
-    transition: font-size 0.3s;
+    font-size: ${(p) => (p.$active ? "var(--heading-work-size)" : "clamp(20px, 1.7vw, 24px)")};
+    letter-spacing: -0.015em;
+    line-height: 1.08;
   }
   p {
     font-size: 16px;
     line-height: 1.65;
-    color: #b7b7ae;
+    max-width: var(--text-width);
+    color: var(--text-muted);
     margin-top: 10px;
   }
   @media (max-width: 650px) {
-    flex: ${(p) => (p.$active ? "1" : "0")};
     display: ${(p) => (p.$active ? "block" : "none")};
   }
 `;
@@ -68,18 +70,22 @@ export const Preview = styled.div`
   overflow: hidden;
   aspect-ratio: 16 / 9;
   background: #252820;
+  transform-origin: top left;
+  &[data-selected-film] {
+    z-index: 1;
+  }
   img {
     width: 100%;
     height: 100%;
     object-fit: cover;
-    filter: brightness(1);
-    transition:
-      transform 0.5s,
-      filter 0.5s;
+    @media (prefers-reduced-motion: no-preference) {
+      transition: transform 360ms ease;
+    }
   }
-  &:hover img {
-    transform: scale(1.01);
-    filter: brightness(1);
+  @media (hover: hover) and (prefers-reduced-motion: no-preference) {
+    &:hover img {
+      transform: scale(1.015);
+    }
   }
 `;
 export const Meta = styled.div`
@@ -111,39 +117,70 @@ export const FilmCounter = styled.span`
   white-space: nowrap;
 `;
 
-export const Controls = styled.div`
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  margin-top: 16px;
+export const FilmIndex = styled.div`
+  display: none;
+
+  @media (max-width: 650px) {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 8px;
+  }
 `;
-export const Dots = styled.div`
+export const IndexItem = styled.button`
+  min-width: 0;
+  min-height: 44px;
   display: flex;
-  gap: 6px;
-  button {
-    padding: 10px 0;
-    width: clamp(18px, 5vw, 42px);
-    &::after {
-      content: "";
+  align-items: center;
+  gap: 8px;
+  padding: 5px 0;
+  border-top: 1px solid var(--section-rule);
+  color: var(--text-muted);
+  font-size: 13px;
+  line-height: 1.15;
+  text-align: left;
+  img { display: none; }
+
+  small {
+    flex: none;
+    color: #a4a59a;
+    font-variant-numeric: tabular-nums;
+  }
+
+  &[aria-pressed="true"], &:hover, &:focus-visible {
+    border-color: var(--color-gold);
+    color: var(--color-gold);
+  }
+  &[aria-pressed="true"] small { color: inherit; }
+
+  @media (max-width: 650px) {
+    flex-direction: column;
+    align-items: stretch;
+    justify-content: flex-start;
+    gap: 6px;
+    padding: 5px 0 0;
+    font-size: clamp(11px, 3.2vw, 13px);
+
+    small { display: none; }
+    img {
       display: block;
-      height: 3px;
-      border-radius: 5px;
-      background: #373b34;
-    }
-    &[aria-pressed="true"]::after {
-      background: var(--color-gold);
+      width: 100%;
+      height: auto;
+      aspect-ratio: 16 / 9;
+      object-fit: cover;
     }
   }
 `;
 export const Arrows = styled.div`
   display: flex;
   align-items: center;
-  gap: 14px;
+  gap: clamp(6px, 2vw, 14px);
+  justify-content: flex-end;
+  @media (max-width: 650px) { display: none; }
   button {
     border: 1px solid #383a32;
     border-radius: 50%;
-    width: 38px;
-    height: 38px;
+    width: 44px;
+    height: 44px;
     display: grid;
     place-items: center;
     background: #ffffff04;
@@ -161,9 +198,6 @@ export const SelectCard = styled.button`
   padding: 0;
   text-align: left;
   background: transparent;
-  h3 {
-    min-height: 2lh;
-  }
 
   &:hover,
   &:focus-visible {

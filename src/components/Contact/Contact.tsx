@@ -1,16 +1,15 @@
 import { Mail, Instagram } from "lucide-react";
 import { contact } from "../../data/portfolio";
 import { Container } from "../Shared/Container/Container";
+import SectionHeading from "../Shared/SectionHeading/SectionHeading";
 import { Section, Layout, Copy, Links } from "./Contact.styles";
 export default function Contact() {
   return (
     <Section id="contact" aria-labelledby="contact-heading">
       <Container>
+        <SectionHeading title="Contact" id="contact-heading" eyebrow="04 / COLLABORATION" />
         <Layout>
           <Copy>
-            <h2 id="contact-heading" tabIndex={-1}>
-              Contact
-            </h2>
             <h3>Interested in working together?</h3>
             <p>
               For inquiries about script availability, rights, or developing a
@@ -21,7 +20,7 @@ export default function Contact() {
             <a href={"mailto:" + contact.email}>
               <Mail aria-hidden="true" size={19} />
               <span>
-                <small>Email</small>
+                <small>Get in touch</small>
                 <span>{contact.email}</span>
               </span>
             </a>

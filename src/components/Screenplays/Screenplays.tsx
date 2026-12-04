@@ -2,7 +2,7 @@ import {
   useState,
   useCallback,
   useEffect,
-  useLayoutEffect,
+  useContext,
   useRef,
   lazy,
   Suspense,
@@ -17,8 +17,10 @@ import {
   Minus,
   Plus,
   RotateCcw,
+  Play,
 } from "lucide-react";
-import { screenplays } from "../../data/portfolio";
+import { AssetBase, useBrowserLayoutEffect } from "../../shared/assetBase";
+import { films, screenplays, screenplayExcerptHash } from "../../data/portfolio";
 import { Container } from "../Shared/Container/Container";
 import { ScreenReaderText } from "../Shared/ScreenReaderText/ScreenReaderText";
 import SectionHeading from "../Shared/SectionHeading/SectionHeading";
@@ -39,15 +41,19 @@ import {
   PageSheet,
   PageColors,
 } from "./Screenplays.styles";
+const SCREENPLAYS_PER_PAGE = 3;
 const PdfPreview = lazy(() => import("../PdfPreview/PdfPreview"));
 export default function Screenplays() {
+  const base = useContext(AssetBase);
   const horizontalScroll = useRef({ manual: false, left: 0 });
   const surface = useRef<HTMLDivElement>(null);
+  const inlineReader = useRef<HTMLDivElement>(null);
   const expandButton = useRef<HTMLButtonElement>(null);
   const closeButton = useRef<HTMLButtonElement>(null);
   const dialog = useRef<HTMLDialogElement>(null);
   const [expanded, setExpanded] = useState(false);
   const [zoom, setZoom] = useState(1);
+  const [fit, setFit] = useState<"page" | "width">("page");
   const [bolder, setBolder] = useState(() => {
     try {
       return localStorage.getItem("screenplay-bolder-text") === "true";
@@ -84,15 +90,26 @@ export default function Screenplays() {
     const element = surface.current;
     const measure = () => {
       const availableHeight = element.clientHeight - 2;
-      setPageWidth(
-        Math.min(element.clientWidth - 2, availableHeight / Math.SQRT2),
-      );
+      const availableWidth = element.clientWidth - 2;
+      setPageWidth(Math.max(1, fit === "width"
+        ? availableWidth
+        : Math.min(availableWidth, availableHeight / Math.SQRT2)));
     };
     const observer = new ResizeObserver(measure);
     observer.observe(element);
     measure();
     return () => observer.disconnect();
-  }, [expanded]);
+  }, [expanded, fit]);
+  const fitReader = (mode: "page" | "width") => {
+    horizontalScroll.current = { manual: false, left: 0 };
+    if (surface.current) surface.current.scrollTop = 0;
+    setFit(mode);
+    setZoom(1);
+  };
+  const openReader = () => {
+    fitReader(window.matchMedia("(max-width: 650px)").matches ? "width" : "page");
+    setExpanded(true);
+  };
   const closeReader = () => {
     setExpanded(false);
     setZoom(1);
@@ -119,7 +136,7 @@ export default function Screenplays() {
   useEffect(() => {
     if (surface.current) surface.current.scrollTop = 0;
   }, [page, expanded]);
-  useLayoutEffect(() => {
+  useBrowserLayoutEffect(() => {
     const element = surface.current;
     if (!expanded || !element || horizontalScroll.current.manual) return;
     element.scrollLeft = Math.max(
@@ -129,24 +146,43 @@ export default function Screenplays() {
     horizontalScroll.current.left = element.scrollLeft;
   }, [expanded, zoom, pageWidth, page]);
   const current = screenplays[active];
-  const choose = (i: number) => {
+  const choose = useCallback((i: number, excerpt = false) => {
     setActive(i);
-    setPage(screenplays[i].cover ? 0 : 1);
+    setPage(excerpt || !screenplays[i].cover ? 1 : 0);
     setMaxPages(screenplays[i].pageCount);
-  };
+  }, []);
+  const presentExcerpt = useCallback((i: number) => {
+    choose(i, true);
+    requestAnimationFrame(() => {
+      inlineReader.current?.focus({ preventScroll: true });
+      inlineReader.current?.scrollIntoView({ block: "start" });
+    });
+  }, [choose]);
+  useEffect(() => {
+    const followExcerptLink = () => {
+      if (window.location.hash !== screenplayExcerptHash) return;
+      const i = screenplays.findIndex(({ id }) => id === "the-milk-script");
+      if (i >= 0) presentExcerpt(i);
+    };
+    followExcerptLink();
+    window.addEventListener("hashchange", followExcerptLink);
+    return () => window.removeEventListener("hashchange", followExcerptLink);
+  }, [presentExcerpt]);
   const [maxPages, setMaxPages] = useState(screenplays[0].pageCount);
   const onPdfLoad = useCallback((count: number) => {
     setMaxPages(count);
     setPage((p) => Math.min(p, count));
   }, []);
-  const group = Math.floor(active / 4);
-  const groupCount = Math.ceil(screenplays.length / 4);
+  const group = Math.floor(active / SCREENPLAYS_PER_PAGE);
+  const groupStart = group * SCREENPLAYS_PER_PAGE;
+  const groupCount = Math.ceil(screenplays.length / SCREENPLAYS_PER_PAGE);
+  const visibleScreenplays = screenplays.slice(groupStart, groupStart + SCREENPLAYS_PER_PAGE);
   const pageContent = (
     <>
       {page === 0 && current.cover ? (
         <>
           <Cover
-            src={current.cover}
+            src={base + current.cover}
             alt={`${current.title} screenplay cover`}
           />
         </>
@@ -154,7 +190,7 @@ export default function Screenplays() {
         <Suspense fallback={<p role="status">Loading preview...</p>}>
           <PdfPreview
             key={current.id}
-            url={current.previewPdf}
+            url={base + current.previewPdf}
             page={page}
             onLoad={onPdfLoad}
             bolder={bolder}
@@ -190,14 +226,14 @@ export default function Screenplays() {
             ref={expanded ? closeButton : expandButton}
             type="button"
             aria-label={
-              expanded ? "Close screenplay reader" : "Expand screenplay"
+              expanded ? "Close screenplay reader" : "Expand to read"
             }
-            onClick={() => (expanded ? closeReader() : setExpanded(true))}
+            onClick={expanded ? closeReader : openReader}
           >
             {expanded ? (
               <X aria-hidden="true" size={17} />
             ) : (
-              <Maximize2 aria-hidden="true" size={17} />
+              <><Maximize2 aria-hidden="true" size={17} /><span>Expand to read</span></>
             )}
           </button>
         </div>
@@ -224,10 +260,14 @@ export default function Screenplays() {
           <button
             type="button"
             aria-label="Fit whole page"
-            onClick={() => setZoom(1)}
+            aria-pressed={fit === "page" && zoom === 1}
+            onClick={() => fitReader("page")}
           >
             <RotateCcw aria-hidden="true" size={16} />
             Fit page
+          </button>
+          <button type="button" aria-pressed={fit === "width" && zoom === 1} onClick={() => fitReader("width")}>
+            Fit width
           </button>
           <PageColors role="group" aria-label="Page background">
             <button
@@ -305,10 +345,34 @@ export default function Screenplays() {
       <Container>
         <SectionHeading
           title="Screenplays"
+          eyebrow="02 / ON THE PAGE"
           description="Original stories for film, television, and theatre."
         />
         <Layout>
           <List>
+            {groupCount > 1 && (
+              <ListNavigation aria-label="Screenplay list pages">
+                <button
+                  type="button"
+                  aria-label="Previous screenplay list page"
+                  disabled={group === 0}
+                  onClick={() => choose(groupStart - SCREENPLAYS_PER_PAGE)}
+                >
+                  <ChevronLeft aria-hidden="true" size={18} />
+                </button>
+                <span role="status">
+                  {group + 1} / {groupCount}
+                </span>
+                <button
+                  type="button"
+                  aria-label="Next screenplay list page"
+                  disabled={group === groupCount - 1}
+                  onClick={() => choose(groupStart + SCREENPLAYS_PER_PAGE)}
+                >
+                  <ChevronRight aria-hidden="true" size={18} />
+                </button>
+              </ListNavigation>
+            )}
             <div
               role="group"
               aria-label="Choose screenplay"
@@ -331,8 +395,8 @@ export default function Screenplays() {
                 }
               }}
             >
-              {screenplays.slice(group * 4, group * 4 + 4).map((s, offset) => {
-                const i = group * 4 + offset;
+              {visibleScreenplays.map((s, offset) => {
+                const i = groupStart + offset;
                 return (
                   <Item
                     key={s.id}
@@ -354,56 +418,39 @@ export default function Screenplays() {
                     </Select>
                     <p>{s.description}</p>
                     <Links>
+                      <button type="button" onClick={() => presentExcerpt(i)} aria-label={`Read ${s.title} here`}>
+                        <FileText aria-hidden="true" size={17} /> Read here
+                      </button>
                       <a
-                        href={s.previewPdf}
+                        href={base + s.previewPdf}
                         aria-label={`Read ${s.title} ${s.fullTeaser ? "pilot teaser" : "10-page preview"} (PDF, opens in a new tab)`}
                         target="_blank"
                         rel="noopener noreferrer"
                       >
-                        <FileText aria-hidden="true" size={19} />
-                        {s.fullTeaser
-                          ? "Read pilot teaser"
-                          : "Preview 10 pages"}
+                        <Maximize2 aria-hidden="true" size={15} /> Open PDF
                       </a>
                       <a
-                        href={s.previewPdf}
+                        href={base + s.previewPdf}
                         download
                         aria-label={`Download ${s.title} ${s.fullTeaser ? "pilot teaser" : "10-page preview"} PDF`}
                       >
-                        <Download aria-hidden="true" size={19} />
-                        {s.fullTeaser ? "Teaser PDF" : "Preview PDF"}
+                        <Download aria-hidden="true" size={17} /> Download
                       </a>
+                      {s.id === "the-milk-script" && (
+                        <a href={films[0].youtubeUrl} target="_blank" rel="noopener noreferrer" aria-label="Watch The Milk on YouTube (opens in a new tab)">
+                          <Play aria-hidden="true" size={15} /> Watch the film
+                        </a>
+                      )}
                     </Links>
                   </Item>
                 );
               })}
             </div>
-            {groupCount > 1 && (
-              <ListNavigation aria-label="Screenplay groups">
-                <button
-                  type="button"
-                  aria-label="Previous screenplay group"
-                  disabled={group === 0}
-                  onClick={() => choose((group - 1) * 4)}
-                >
-                  <ChevronLeft aria-hidden="true" size={18} />
-                </button>
-                <span>
-                  {group + 1} / {groupCount}
-                </span>
-                <button
-                  type="button"
-                  aria-label="Next screenplay group"
-                  disabled={group === groupCount - 1}
-                  onClick={() => choose((group + 1) * 4)}
-                >
-                  <ChevronRight aria-hidden="true" size={18} />
-                </button>
-              </ListNavigation>
-            )}
           </List>
           <Paper
             id="screenplay-panel"
+            ref={inlineReader}
+            tabIndex={-1}
             role="region"
             aria-labelledby={"tab-" + current.id}
           >

@@ -1,20 +1,24 @@
-import { useLayoutEffect, useRef, useState } from "react";
+import { useContext, useRef, useState } from "react";
+import { AssetBase, useBrowserLayoutEffect } from "../../shared/assetBase";
 import { taperedArc } from "./Hero.geometry";
 import { Container } from "../Shared/Container/Container";
+import { opening } from "./Hero.copy";
 import {
   Section,
   Layout,
   Text,
   Tagline,
+  HeroActions,
   Portrait,
   SideNote,
   StoryNote,
   Geometry,
 } from "./Hero.styles";
 export default function Hero() {
+  const base = useContext(AssetBase);
   const geometryRef = useRef<SVGSVGElement>(null);
   const [headerGap, setHeaderGap] = useState({ y: 0, height: 0, scale: 1 });
-  useLayoutEffect(() => {
+  useBrowserLayoutEffect(() => {
     const svg = geometryRef.current;
     const header = document.querySelector("header");
     const menuText = header?.querySelector("nav a");
@@ -69,18 +73,15 @@ export default function Hero() {
               <br />
               <span>Darling</span>
             </h1>
-            <p>
-              I’m a director and writer working across film and theatre, with a
-              focus on queer horror and drama. My approach is character-focused,
-              and I often explore body horror and surrealism to discuss themes
-              of identity, repression, and desire.
-            </p>
-            <p>
-              I’m drawn to work that combines emotional intimacy with unsettling
-              imagery and atmosphere. I’m interested in how horror can express a
-              character’s inner experience, and how experimental storytelling
-              can make that experience engaging for an audience.
-            </p>
+            {opening.compact ? (
+              <>
+                <p>{opening.short}</p>
+                <HeroActions aria-label="Explore Grace Darling’s work">
+                  <a href="#films">Watch selected work <span aria-hidden="true">↓</span></a>
+                  <a href="#screenplays">Read a screenplay <span aria-hidden="true">↓</span></a>
+                </HeroActions>
+              </>
+            ) : opening.bio.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
             <Tagline aria-hidden="true" />
           </Text>
           <Portrait>
@@ -116,7 +117,7 @@ export default function Hero() {
               <path d={taperedArc(headerGap)} fill="var(--color-gold)" />
             </Geometry>
             <img
-              src={`${import.meta.env.BASE_URL}images/Grace.webp`}
+              src={`${base}images/Grace.webp`}
               alt="Grace Darling, director and writer"
             />
             <SideNote aria-hidden="true" />
