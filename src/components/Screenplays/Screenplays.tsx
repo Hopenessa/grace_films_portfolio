@@ -20,7 +20,8 @@ import {
   Play,
 } from "lucide-react";
 import { AssetBase, useBrowserLayoutEffect } from "../../shared/assetBase";
-import { films, screenplays, screenplayExcerptHash } from "../../data/portfolio";
+import { films, screenplays } from "../../data/portfolio";
+import { screenplayExcerptEvent } from "../../shared/portfolioNavigation";
 import { Container } from "../Shared/Container/Container";
 import { ScreenReaderText } from "../Shared/ScreenReaderText/ScreenReaderText";
 import SectionHeading from "../Shared/SectionHeading/SectionHeading";
@@ -159,14 +160,12 @@ export default function Screenplays() {
     });
   }, [choose]);
   useEffect(() => {
-    const followExcerptLink = () => {
-      if (window.location.hash !== screenplayExcerptHash) return;
+    const showExcerpt = () => {
       const i = screenplays.findIndex(({ id }) => id === "the-milk-script");
       if (i >= 0) presentExcerpt(i);
     };
-    followExcerptLink();
-    window.addEventListener("hashchange", followExcerptLink);
-    return () => window.removeEventListener("hashchange", followExcerptLink);
+    window.addEventListener(screenplayExcerptEvent, showExcerpt);
+    return () => window.removeEventListener(screenplayExcerptEvent, showExcerpt);
   }, [presentExcerpt]);
   const [maxPages, setMaxPages] = useState(screenplays[0].pageCount);
   const onPdfLoad = useCallback((count: number) => {

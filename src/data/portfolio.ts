@@ -38,7 +38,6 @@ export const films = [
   image: string;
   youtubeUrl: string;
 }[];
-export const screenplayExcerptHash = "#the-milk-excerpt";
 
 export const screenplays = [
   {

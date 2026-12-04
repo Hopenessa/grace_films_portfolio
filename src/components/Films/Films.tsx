@@ -1,7 +1,8 @@
 import { Fragment, useContext, useState, useRef, useEffect, useCallback } from "react";
 import { AssetBase, useBrowserLayoutEffect } from "../../shared/assetBase";
 import { Play, ChevronLeft, ChevronRight } from "lucide-react";
-import { films, screenplayExcerptHash } from "../../data/portfolio";
+import { films } from "../../data/portfolio";
+import { isPlainLinkActivation, screenplayExcerptEvent } from "../../shared/portfolioNavigation";
 import styled from "styled-components";
 import { Container } from "../Shared/Container/Container";
 import { ScreenReaderText } from "../Shared/ScreenReaderText/ScreenReaderText";
@@ -39,13 +40,6 @@ const FilmActions = styled.div`
   a + a { color: #e8e4d8; border-color: #525548; }
   a:hover, a:focus-visible { color: var(--color-gold); border-color: var(--color-gold); }
 `;
-const indexFromUrl = () => {
-  const { hash, search } = window.location;
-  if (hash && hash !== "#films") return -1;
-  const id = new URLSearchParams(search).get("film");
-  return films.findIndex((film) => film.id === id);
-};
-
 export default function Films() {
   const base = useContext(AssetBase);
   const [selected, setSelected] = useState(0);
@@ -57,14 +51,8 @@ export default function Films() {
   } | null>(null);
   const activeAnimations = useRef<Animation[]>([]);
 
-  const choose = useCallback((getNext: (current: number) => number, updateUrl = true) => {
+  const choose = useCallback((getNext: (current: number) => number) => {
     const next = getNext(selectedRef.current);
-    if (updateUrl && indexFromUrl() !== next) {
-      const url = new URL(window.location.href);
-      url.searchParams.set("film", films[next].id);
-      url.hash = "";
-      window.history.replaceState(window.history.state, "", url);
-    }
     if (next === selectedRef.current) return;
     const positions = new Map<string, DOMRect>();
     const el = region.current;
@@ -85,27 +73,6 @@ export default function Films() {
 
   const move = useCallback((n: number) =>
     choose((s) => (s + n + films.length) % films.length), [choose]);
-
-  useEffect(() => {
-    let frame = 0;
-    const followFilmLink = () => {
-      const index = indexFromUrl();
-      if (index < 0) return;
-      choose(() => index, false);
-      cancelAnimationFrame(frame);
-      frame = requestAnimationFrame(() => {
-        if (indexFromUrl() === index) {
-          region.current?.scrollIntoView({ block: "start", behavior: "instant" });
-        }
-      });
-    };
-    followFilmLink();
-    window.addEventListener("hashchange", followFilmLink);
-    return () => {
-      cancelAnimationFrame(frame);
-      window.removeEventListener("hashchange", followFilmLink);
-    };
-  }, [choose]);
 
   useBrowserLayoutEffect(() => {
     const pending = transition.current;
@@ -263,11 +230,10 @@ export default function Films() {
                               <Play aria-hidden="true" size={14} fill="currentColor" strokeWidth={0} /> Watch on YouTube
                             </a>
                             {film.id === "the-milk" && (
-                              <a href={screenplayExcerptHash} onClick={(event) => {
-                                if (window.location.hash === screenplayExcerptHash && !event.metaKey && !event.ctrlKey && !event.shiftKey && !event.altKey) {
-                                  event.preventDefault();
-                                  window.dispatchEvent(new HashChangeEvent("hashchange"));
-                                }
+                              <a href="#screenplay-panel" onClick={(event) => {
+                                if (!isPlainLinkActivation(event)) return;
+                                event.preventDefault();
+                                window.dispatchEvent(new Event(screenplayExcerptEvent));
                               }}>Read the script excerpt <span aria-hidden="true">→</span></a>
                             )}
                           </FilmActions>
