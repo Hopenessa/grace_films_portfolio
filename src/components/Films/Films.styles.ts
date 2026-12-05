@@ -130,44 +130,27 @@ export const IndexItem = styled.button`
   min-width: 0;
   min-height: 44px;
   display: flex;
-  align-items: center;
-  gap: 8px;
-  padding: 5px 0;
+  flex-direction: column;
+  align-items: stretch;
+  justify-content: flex-start;
+  gap: 6px;
+  padding: 5px 0 0;
   border-top: 1px solid var(--section-rule);
   color: var(--text-muted);
-  font-size: 13px;
+  font-size: clamp(11px, 1.7vw, 13px);
   line-height: 1.15;
   text-align: left;
-  img { display: none; }
-
-  small {
-    flex: none;
-    color: #a4a59a;
-    font-variant-numeric: tabular-nums;
-  }
 
   &[aria-pressed="true"], &:hover, &:focus-visible {
     border-color: var(--color-gold);
     color: var(--color-gold);
   }
-  &[aria-pressed="true"] small { color: inherit; }
-
-  @media (max-width: 650px) {
-    flex-direction: column;
-    align-items: stretch;
-    justify-content: flex-start;
-    gap: 6px;
-    padding: 5px 0 0;
-    font-size: clamp(11px, 3.2vw, 13px);
-
-    small { display: none; }
-    img {
-      display: block;
-      width: 100%;
-      height: auto;
-      aspect-ratio: 16 / 9;
-      object-fit: cover;
-    }
+  img {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 16 / 9;
+    object-fit: cover;
   }
 `;
 export const Arrows = styled.div`
@@ -219,29 +202,5 @@ export const Details = styled.div`
   ${SelectCard}:hover &,
   ${SelectCard}:focus-visible & {
     color: var(--color-gold);
-  }
-`;
-export const WatchBadge = styled.span`
-  position: absolute;
-  left: 12px;
-  bottom: 12px;
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  padding: 8px 12px;
-  border: 1px solid var(--color-gold);
-  border-radius: 999px;
-  background: #111e;
-  color: var(--color-gold);
-  font-size: 13px;
-  font-weight: 600;
-  transition:
-    background 0.2s ease,
-    color 0.2s ease;
-
-  ${Preview}:hover &,
-  ${Preview}:focus-visible & {
-    background: var(--color-gold);
-    color: #111;
   }
 `;

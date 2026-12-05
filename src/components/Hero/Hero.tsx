@@ -74,15 +74,11 @@ export default function Hero() {
               <br />
               <span>Darling</span>
             </h1>
-            {opening.compact ? (
-              <>
-                <p>{opening.short}</p>
-                <HeroActions aria-label="Explore Grace Darling’s work">
-                  <a href="#films" onClick={(event) => goToSection(event, "films")}>Watch selected work <span aria-hidden="true">↓</span></a>
-                  <a href="#screenplays" onClick={(event) => goToSection(event, "screenplays")}>Read a screenplay <span aria-hidden="true">↓</span></a>
-                </HeroActions>
-              </>
-            ) : opening.bio.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
+            <p>{opening.short}</p>
+            <HeroActions aria-label="Explore Grace Darling’s work">
+              <a href="#films" onClick={(event) => goToSection(event, "films")}>Watch selected work <span aria-hidden="true">↓</span></a>
+              <a href="#screenplays" onClick={(event) => goToSection(event, "screenplays")}>Read a screenplay <span aria-hidden="true">↓</span></a>
+            </HeroActions>
             <Tagline aria-hidden="true" />
           </Text>
           <Portrait>

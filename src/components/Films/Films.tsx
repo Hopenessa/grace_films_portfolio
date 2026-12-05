@@ -281,7 +281,6 @@ export default function Films() {
                   onClick={() => choose(() => i)}
                 >
                   <img src={base + film.image} alt="" loading="lazy" width={160} height={90} />
-                  <small aria-hidden="true">{String(i + 1).padStart(2, "0")}</small>
                   <span>{film.title}</span>
                 </IndexItem>
               ))}
