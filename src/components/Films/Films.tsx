@@ -1,6 +1,6 @@
 import { Fragment, useContext, useState, useRef, useEffect, useCallback } from "react";
 import { AssetBase, useBrowserLayoutEffect } from "../../shared/assetBase";
-import { Play, ChevronLeft, ChevronRight } from "lucide-react";
+import { Play, ChevronLeft, ChevronRight, FileText, Clapperboard } from "lucide-react";
 import { films } from "../../data/portfolio";
 import { isPlainLinkActivation, screenplayExcerptEvent } from "../../shared/portfolioNavigation";
 import styled from "styled-components";
@@ -17,8 +17,8 @@ import {
   Details,
   Meta,
   FilmCopy,
-  FilmCounter,
   FilmIndex,
+  FilmCounter,
   IndexItem,
   Arrows,
 } from "./Films.styles";
@@ -167,17 +167,16 @@ export default function Films() {
         <Heading>
           <SectionHeading
             title="Films"
-            eyebrow="01 / ON SCREEN"
+            eyebrow="On screen"
             description="Character-driven horror and drama films."
           />
           <Arrows>
-            <FilmCounter aria-hidden="true">
-              {String(selected + 1).padStart(2, "0")} /{" "}
-              {String(films.length).padStart(2, "0")}
-            </FilmCounter>
             <button aria-label="Previous film" onClick={() => move(-1)}>
               <ChevronLeft aria-hidden="true" size={18} />
             </button>
+            <FilmCounter aria-hidden="true">
+              {String(selected + 1).padStart(2, "0")} / {String(films.length).padStart(2, "0")}
+            </FilmCounter>
             <button aria-label="Next film" onClick={() => move(1)}>
               <ChevronRight aria-hidden="true" size={18} />
             </button>
@@ -220,7 +219,6 @@ export default function Films() {
                           {preview}
                         </Preview>
                         <FilmCopy>
-                          <span>Selected film</span>
                           {title}
                           <p id="selected-film-description">
                             {film.description}
@@ -234,7 +232,7 @@ export default function Films() {
                                 if (!isPlainLinkActivation(event)) return;
                                 event.preventDefault();
                                 window.dispatchEvent(new Event(screenplayExcerptEvent));
-                              }}>Read the script excerpt <span aria-hidden="true">→</span></a>
+                              }}><FileText aria-hidden="true" size={17} /> Read the script excerpt</a>
                             )}
                           </FilmActions>
                         </FilmCopy>
@@ -242,7 +240,7 @@ export default function Films() {
                     ) : (
                       <SelectCard
                         type="button"
-                        aria-label={`More about ${film.title}`}
+                        aria-label={`About the film: ${film.title}`}
                         onClick={() => {
                           choose(() => (selected + i) % films.length);
                           requestAnimationFrame(() =>
@@ -262,10 +260,7 @@ export default function Films() {
                       >
                         <Preview data-film-poster={film.id}>{preview}</Preview>
                         {title}
-                        <Details>
-                          Film details{" "}
-                          <ChevronRight aria-hidden="true" size={15} />
-                        </Details>
+                        <Details><Clapperboard aria-hidden="true" size={16} strokeWidth={1.6} /> About the film</Details>
                       </SelectCard>
                     )}
                   </Fragment>

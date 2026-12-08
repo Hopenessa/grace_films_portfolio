@@ -99,24 +99,25 @@ export const HeroActions = styled.nav`
   a:hover, a:focus-visible { color: var(--color-gold); border-color: var(--color-gold); }
 `;
 export const Tagline = styled.div`
-  display: flex;
-  gap: 20px;
+  display: inline-flex;
   align-items: center;
-  margin-top: 32px;
+  gap: clamp(9px, 1.4vw, 14px);
+  margin-top: clamp(24px, 3vw, 32px);
   color: #aaa99f;
   font-size: 12px;
   letter-spacing: 0.18em;
   line-height: 1.8;
-  &::after {
-    content: "CHARACTER / HORROR / DRAMA";
-  }
-  &::before {
+  white-space: nowrap;
+
+  span::before { content: "CHARACTER / HORROR / DRAMA"; }
+  &::before, &::after {
     content: "";
-    width: 43px;
+    width: clamp(14px, 3vw, 22px);
     height: 2px;
     background: var(--color-gold);
-    flex-shrink: 0;
+    flex: none;
   }
+  @media (max-width: 360px) { letter-spacing: 0.11em; }
 `;
 export const Portrait = styled.div`
   position: relative;

@@ -97,9 +97,18 @@ export const Links = styled.div`
     }
   }
 
-  @media (max-width: 500px) {
-    gap: 2px 14px;
+  a { color: #c9c7bc; }
+  a:hover, a:focus-visible { color: var(--color-gold); }
+
+  @media (max-width: 650px) {
+    gap: 4px 16px;
     a, button { min-height: 44px; }
+    button {
+      flex: 0 0 100%;
+      width: 100%;
+      font-weight: 600;
+      border-bottom: 1px solid #78673e;
+    }
   }
   span {
     font-size: 11px;

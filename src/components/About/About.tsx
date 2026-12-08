@@ -37,7 +37,7 @@ export default function About() {
     <Section id="about" aria-labelledby="about-heading">
       <Container>
         <Spread>
-          <SectionHeading title="About Grace" id="about-heading" eyebrow="03 / BIOGRAPHY" />
+          <SectionHeading title="About Grace" id="about-heading" eyebrow="Biography" />
           <Bio>{opening.bio.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}</Bio>
         </Spread>
       </Container>

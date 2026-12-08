@@ -1,13 +1,13 @@
 import styled from "styled-components";
 export const Eyebrow = styled.span`
   display: block;
-  margin-bottom: 10px;
+  margin-bottom: clamp(14px, 1.4vw, 18px);
   color: #d3b47b;
   font-family: var(--font-body);
-  font-size: 11px;
+  font-size: 12px;
   font-weight: 600;
-  line-height: 1.4;
-  letter-spacing: 0.13em;
+  line-height: 1.8;
+  letter-spacing: 0.18em;
   text-transform: uppercase;
 `;
 export const Title = styled.h2`

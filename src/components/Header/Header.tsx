@@ -28,15 +28,14 @@ export default function Header() {
     const update = () => {
       frame = 0;
       setScrolled(window.scrollY > 24);
-      const threshold =
-        (document.querySelector("header")?.getBoundingClientRect().height ??
-          66) + 32;
+      const headerBottom = document.querySelector("header")?.getBoundingClientRect().bottom ?? 66;
+      const readingLine = headerBottom + (window.innerHeight - headerBottom) * 0.38;
       let current = "home";
-      for (const [, id] of navigation) {
-        if (id === "home") continue;
-        const section = document.getElementById(id);
-        if (section && section.getBoundingClientRect().top <= threshold)
-          current = id;
+      if (window.scrollY > 3) {
+        for (const [, id] of navigation) {
+          const bounds = document.getElementById(id)?.getBoundingClientRect();
+          if (bounds && bounds.top <= readingLine) current = id;
+        }
       }
       if (
         window.scrollY > 0 &&

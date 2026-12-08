@@ -97,17 +97,6 @@ export const Meta = styled.div`
 `;
 export const FilmCopy = styled.div`
   margin-top: 14px;
-
-  > span {
-    color: #aaa99f;
-    font-size: 12px;
-    letter-spacing: 0.14em;
-    text-transform: uppercase;
-  }
-
-  > div {
-    margin-top: 4px;
-  }
 `;
 
 export const FilmCounter = styled.span`
@@ -192,12 +181,15 @@ export const SelectCard = styled.button`
   }
 `;
 export const Details = styled.div`
-  display: flex;
+  display: inline-flex;
   align-items: center;
-  gap: 8px;
+  gap: 7px;
+  svg { flex: none; color: var(--color-gold); }
   margin-top: 8px;
-  color: #a2a598;
-  font-size: 15px;
+  padding-bottom: 4px;
+  border-bottom: 1px solid #78673e;
+  color: #e8e4d8;
+  font-size: 14px;
 
   ${SelectCard}:hover &,
   ${SelectCard}:focus-visible & {

@@ -8,8 +8,8 @@ import {
   Section,
   Layout,
   Text,
-  Tagline,
   HeroActions,
+  Tagline,
   Portrait,
   SideNote,
   StoryNote,
@@ -76,10 +76,10 @@ export default function Hero() {
             </h1>
             <p>{opening.short}</p>
             <HeroActions aria-label="Explore Grace Darling’s work">
-              <a href="#films" onClick={(event) => goToSection(event, "films")}>Watch selected work <span aria-hidden="true">↓</span></a>
-              <a href="#screenplays" onClick={(event) => goToSection(event, "screenplays")}>Read a screenplay <span aria-hidden="true">↓</span></a>
+              <a href="#films" onClick={(event) => goToSection(event, "films")}>Watch selected work</a>
+              <a href="#screenplays" onClick={(event) => goToSection(event, "screenplays")}>Read a screenplay</a>
             </HeroActions>
-            <Tagline aria-hidden="true" />
+            <Tagline aria-hidden="true"><span /></Tagline>
           </Text>
           <Portrait>
             <Geometry

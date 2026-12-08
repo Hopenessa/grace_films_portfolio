@@ -2,13 +2,13 @@ import { Title, Copy, Eyebrow } from "./SectionHeading.styles";
 export default function SectionHeading({
   title,
   description,
-  id,
   eyebrow,
+  id,
 }: {
   title: string;
   description?: string;
-  id?: string;
   eyebrow?: string;
+  id?: string;
 }) {
   return (
     <div>

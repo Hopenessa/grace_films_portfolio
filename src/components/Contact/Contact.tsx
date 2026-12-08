@@ -7,13 +7,13 @@ export default function Contact() {
   return (
     <Section id="contact" aria-labelledby="contact-heading">
       <Container>
-        <SectionHeading title="Contact" id="contact-heading" eyebrow="04 / COLLABORATION" />
+        <SectionHeading title="Contact" id="contact-heading" eyebrow="Collaboration" />
         <Layout>
           <Copy>
-            <h3>Interested in working together?</h3>
+            <h3>Scripts, rights & collaborations</h3>
             <p>
-              For inquiries about script availability, rights, or developing a
-              project together, please get in touch.
+              If you’re writing about a script, include its title. If you have a
+              project in mind, tell me a little about it.
             </p>
           </Copy>
           <Links aria-label="Get in touch">

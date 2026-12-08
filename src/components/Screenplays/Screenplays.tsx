@@ -344,7 +344,7 @@ export default function Screenplays() {
       <Container>
         <SectionHeading
           title="Screenplays"
-          eyebrow="02 / ON THE PAGE"
+          eyebrow="On the page"
           description="Original stories for film, television, and theatre."
         />
         <Layout>
@@ -417,8 +417,8 @@ export default function Screenplays() {
                     </Select>
                     <p>{s.description}</p>
                     <Links>
-                      <button type="button" onClick={() => presentExcerpt(i)} aria-label={`Read ${s.title} here`}>
-                        <FileText aria-hidden="true" size={17} /> Read here
+                      <button type="button" onClick={() => presentExcerpt(i)} aria-label={`Read preview: ${s.title} here`}>
+                        <FileText aria-hidden="true" size={17} /> Read preview
                       </button>
                       <a
                         href={base + s.previewPdf}
@@ -426,7 +426,7 @@ export default function Screenplays() {
                         target="_blank"
                         rel="noopener noreferrer"
                       >
-                        <Maximize2 aria-hidden="true" size={15} /> Open PDF
+                        Open PDF
                       </a>
                       <a
                         href={base + s.previewPdf}
