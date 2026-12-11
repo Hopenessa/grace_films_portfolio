@@ -7,7 +7,7 @@ export default function Footer() {
       <Container>
         <Row>
           <p>© {new Date().getFullYear()} Grace Darling</p>
-          <span>Gold Mustang Studio</span>
+          <span>Golden Mustang Studio</span>
         </Row>
       </Container>
     </Foot>

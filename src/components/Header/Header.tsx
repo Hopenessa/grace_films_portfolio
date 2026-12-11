@@ -103,10 +103,17 @@ export default function Header() {
             aria-label="Grace Darling home"
             onClick={(event) => navigate(event, "home")}
           >
-            <img
-              src={`${base}images/studio-logo.svg`}
-              alt="Gold Mustang Studio"
-            />
+            <picture>
+              <source
+                media="(max-width: 650px)"
+                srcSet={`${base}images/studio-logo-mobile.webp`}
+                type="image/webp"
+              />
+              <img
+                src={`${base}images/studio-logo.svg`}
+                alt="Golden Mustang Studio"
+              />
+            </picture>
           </Logo>
           <Nav id="main-navigation" $open={open} aria-label="Main navigation">
             {navigation.map(([label, id]) => (

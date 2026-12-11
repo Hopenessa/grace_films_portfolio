@@ -49,6 +49,25 @@ export default function Screenplays() {
   const horizontalScroll = useRef({ manual: false, left: 0 });
   const surface = useRef<HTMLDivElement>(null);
   const inlineReader = useRef<HTMLDivElement>(null);
+  const [coverNearViewport, setCoverNearViewport] = useState(false);
+  useEffect(() => {
+    const reader = inlineReader.current;
+    if (!reader || coverNearViewport) return;
+    if (!("IntersectionObserver" in window)) {
+      setCoverNearViewport(true);
+      return;
+    }
+    const observer = new IntersectionObserver(
+      (entries) => {
+        if (!entries.some((entry) => entry.isIntersecting)) return;
+        setCoverNearViewport(true);
+        observer.disconnect();
+      },
+      { rootMargin: "200px 0px" },
+    );
+    observer.observe(reader);
+    return () => observer.disconnect();
+  }, [coverNearViewport]);
   const expandButton = useRef<HTMLButtonElement>(null);
   const closeButton = useRef<HTMLButtonElement>(null);
   const dialog = useRef<HTMLDialogElement>(null);
@@ -181,8 +200,13 @@ export default function Screenplays() {
       {page === 0 && current.cover ? (
         <>
           <Cover
-            src={base + current.cover}
+            src={expanded || coverNearViewport ? base + current.cover : undefined}
+            style={!expanded && !coverNearViewport ? { visibility: "hidden" } : undefined}
             alt={`${current.title} screenplay cover`}
+            loading={expanded ? "eager" : "lazy"}
+            decoding="async"
+            width={current.cover.endsWith("bloodstock-cover.webp") ? 718 : 528}
+            height={current.cover.endsWith("bloodstock-cover.webp") ? 1080 : 800}
           />
         </>
       ) : (

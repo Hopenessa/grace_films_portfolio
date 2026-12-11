@@ -1,4 +1,4 @@
-# Gold Mustang Studio
+# Golden Mustang Studio
 
 Grace Darling's film and writing portfolio. React, TypeScript, Vite and styled-components.
 
